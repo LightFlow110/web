@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="zh">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AI肩部问题分析器</title>
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+  <div class="container">
+
+    <h1>AI肩部问题分析器</h1>
+
+    <p class="desc">
+      描述你的肩部症状。信息不足时 AI 会先追问，再给出带鉴别诊断的分析与解剖图。
+    </p>
+
+    <textarea
+      id="symptomInput"
+      placeholder="尽量写清：哪一侧、什么动作诱发、是否疼痛、持续多久、有无外伤史等。例如：右肩侧平举时肩前侧疼，侧躺压迫会酸痛，抬手时有弹响..."
+    ></textarea>
+
+    <button id="analyzeBtn" type="button">
+      开始问诊
+    </button>
+
+    <div id="loading" class="hidden">
+      <span id="loadingText">AI 正在分析中...</span>
+    </div>
+
+    <div id="consultation" class="hidden">
+
+      <h2>补充问诊</h2>
+
+      <p class="consult-hint">
+        当前描述信息不足以做出可靠判断，请尽量回答下列问题（能答多少答多少）。
+      </p>
+
+      <div id="consultSummary" class="card consult-summary"></div>
+
+      <div id="consultQuestions"></div>
+
+      <button id="submitFollowupBtn" type="button" class="btn-secondary">
+        提交补充信息，生成分析
+      </button>
+
+      <button id="skipFollowupBtn" type="button" class="btn-text">
+        跳过追问，基于现有信息分析（准确度较低）
+      </button>
+
+    </div>
+
+    <div id="result" class="hidden">
+
+      <h2>分析结果</h2>
+
+      <p class="disclaimer">
+        本结果仅供运动康复参考，不能替代医生面诊。如有急性外伤、进行性无力或夜间剧痛，请尽快就医。
+      </p>
+
+      <div class="card">
+
+        <h3>主要判断</h3>
+
+        <div id="diagnosis"></div>
+        <div id="confidence" class="confidence-tag"></div>
+
+      </div>
+
+      <div class="card">
+
+        <h3>鉴别诊断</h3>
+
+        <div id="differentials"></div>
+
+      </div>
+
+      <div class="card">
+
+        <h3>原因分析</h3>
+
+        <div id="reason"></div>
+
+      </div>
+
+      <div class="card">
+
+        <h3>建议与注意</h3>
+
+        <div id="advice"></div>
+
+      </div>
+
+      <div class="card">
+
+        <h3>AI医学解剖图</h3>
+
+        <img id="medicalImage" alt="AI 生成的肩部医学解剖示意图" />
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="app.js"></script>
+
+</body>
+
+</html>
